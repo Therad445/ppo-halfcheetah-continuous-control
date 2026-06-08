@@ -1,0 +1,10 @@
+numpy>=1.23
+matplotlib>=3.7
+pandas>=1.5
+tqdm>=4.64
+torch>=2.0
+gymnasium[mujoco]>=1.0.0
+moviepy>=1.0
+imageio>=2.31
+jupyter>=1.0
+notebook>=7.0

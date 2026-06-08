@@ -1,0 +1,91 @@
+{
+  "created_at": "2026-06-05 13:51:55",
+  "config": {
+    "name": "smooth_conservative_seed11_final",
+    "seed": 11,
+    "num_envs": 4,
+    "num_runner_steps": 2048,
+    "target_env_steps": 2000000,
+    "gamma": 0.99,
+    "lambda_": 0.95,
+    "num_epochs": 4,
+    "num_minibatches": 32,
+    "lr": 0.0002,
+    "cliprange": 0.15,
+    "value_loss_coef": 0.75,
+    "entropy_coef": 0.0002,
+    "max_grad_norm": 0.5
+  },
+  "saved_plots": [
+    "/content/hw2_ppo_final_export/plots/01_raw_episode_reward.png",
+    "/content/hw2_ppo_final_export/plots/02_ppo_losses.png",
+    "/content/hw2_ppo_final_export/plots/03_training_diagnostics.png",
+    "/content/hw2_ppo_final_export/plots/04_ppo_update_diagnostics.png",
+    "/content/hw2_ppo_final_export/plots/05_gradient_norm.png",
+    "/content/hw2_ppo_final_export/plots/06_value_targets_and_predictions.png",
+    "/content/hw2_ppo_final_export/plots/07_advantages_diagnostics.png"
+  ],
+  "last_training_reward": 3554.035088904555,
+  "max_training_reward": 3841.260012602232,
+  "mean_last_10_training_rewards": 3647.8198170170626,
+  "deterministic_eval_rewards": [
+    4416.421435366056,
+    4470.818528565478,
+    4473.7627931427105,
+    4524.1356615026325,
+    4436.546784586082
+  ],
+  "mean_deterministic_eval_reward": 4464.337040632592,
+  "stochastic_eval_rewards": [
+    3853.0234818510385,
+    3825.9009289487076,
+    3893.340495788753,
+    3966.010350730839,
+    3788.063276229223
+  ],
+  "mean_stochastic_eval_reward": 3865.2677067097125,
+  "top_seed_results": [
+    [
+      19,
+      4624.239645815082
+    ],
+    [
+      24,
+      4589.203237967656
+    ],
+    [
+      16,
+      4586.144222016149
+    ],
+    [
+      25,
+      4584.429035404441
+    ],
+    [
+      29,
+      4578.152434435368
+    ],
+    [
+      7,
+      4562.857238794918
+    ],
+    [
+      6,
+      4556.88730438167
+    ],
+    [
+      15,
+      4553.230948957142
+    ],
+    [
+      27,
+      4552.888448038644
+    ],
+    [
+      23,
+      4542.356208118278
+    ]
+  ],
+  "best_seed": 19,
+  "best_seed_reward": 4624.239645815082
+}

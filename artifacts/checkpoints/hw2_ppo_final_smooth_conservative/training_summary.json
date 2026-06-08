@@ -1,0 +1,55 @@
+{
+  "config": {
+    "name": "smooth_conservative_seed11_final",
+    "seed": 11,
+    "num_envs": 4,
+    "num_runner_steps": 2048,
+    "target_env_steps": 2000000,
+    "gamma": 0.99,
+    "lambda_": 0.95,
+    "num_epochs": 4,
+    "num_minibatches": 32,
+    "lr": 0.0002,
+    "cliprange": 0.15,
+    "value_loss_coef": 0.75,
+    "entropy_coef": 0.0002,
+    "max_grad_norm": 0.5
+  },
+  "previous_attempts": [
+    {
+      "run": "initial_ppo",
+      "mean_deterministic_reward": 1475.36,
+      "best_seed_reward": 1558.65,
+      "note": "passed GAE test and reached the target reward, but the gait was less stable"
+    },
+    {
+      "run": "tuned_single",
+      "mean_deterministic_reward": 4074.13,
+      "max_training_reward": 3656.44,
+      "note": "strong single run with stable reward curve"
+    },
+    {
+      "run": "stable_score_seed7",
+      "final_eval_mean": 2535.09,
+      "best_eval_mean": 3878.93,
+      "note": "high peaks, but unstable final evaluation"
+    },
+    {
+      "run": "high_score_long_seed17",
+      "final_eval_mean": 2811.51,
+      "best_eval_mean": 2867.66,
+      "note": "longer and more aggressive run, weaker than the selected one"
+    },
+    {
+      "run": "smooth_conservative_seed11",
+      "final_eval_mean": 4124.45,
+      "best_eval_mean": 4317.88,
+      "note": "selected configuration"
+    }
+  ],
+  "last_training_reward": 3554.035088904555,
+  "best_observed_training_reward": 3841.260012602232,
+  "mean_last_10_training_rewards": 3647.8198170170626,
+  "total_env_steps": 1998848,
+  "optimizer_steps": 31232
+}

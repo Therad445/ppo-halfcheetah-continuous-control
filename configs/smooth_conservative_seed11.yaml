@@ -1,0 +1,85 @@
+name: smooth_conservative_seed11_final
+environment: HalfCheetah-v5
+algorithm: PPO
+advantage_estimator: GAE
+seed: 11
+
+training:
+num_envs: 4
+num_runner_steps: 2048
+target_env_steps: 2000000
+gamma: 0.99
+gae_lambda: 0.95
+num_epochs: 4
+num_minibatches: 32
+learning_rate: 0.0002
+cliprange: 0.15
+value_loss_coefficient: 0.75
+entropy_coefficient: 0.0002
+max_grad_norm: 0.5
+observation_normalization: true
+deterministic_evaluation: true
+
+results:
+last_training_reward: 3554.04
+max_training_reward: 3841.26
+mean_last_10_training_rewards: 3647.82
+mean_deterministic_eval_reward: 4464.34
+mean_stochastic_eval_reward: 3865.27
+best_seed: 19
+best_seed_reward: 4624.24
+
+notes:
+
+* Final selected PPO configuration for the cleaned HW2 submission.
+* Deterministic evaluation uses mean action of the Gaussian policy.
+* Best-seed rollout is used only as a representative visualization and does not change the trained policy.
+  EOF
+
+echo "Creating src/gae.py..."
+
+cat > "${PROJECT_DIR}/src/gae.py" <<'EOF'
+import numpy as np
+
+def compute_gae(rewards, values, dones, gamma=0.99, lam=0.95):
+"""Compute Generalized Advantage Estimation.
+
+```
+Parameters
+----------
+rewards : array-like
+    Rewards r_t.
+values : array-like
+    Value estimates V(s_t). Should have length len(rewards) + 1
+    if bootstrap value is included.
+dones : array-like
+    Episode termination flags.
+gamma : float
+    Discount factor.
+lam : float
+    GAE lambda.
+
+Returns
+-------
+advantages : np.ndarray
+    Estimated advantages.
+returns : np.ndarray
+    Value targets: advantages + values[:-1].
+"""
+rewards = np.asarray(rewards, dtype=np.float32)
+values = np.asarray(values, dtype=np.float32)
+dones = np.asarray(dones, dtype=np.float32)
+
+advantages = np.zeros_like(rewards, dtype=np.float32)
+gae = 0.0
+
+for t in reversed(range(len(rewards))):
+    nonterminal = 1.0 - dones[t]
+    delta = rewards[t] + gamma * values[t + 1] * nonterminal - values[t]
+    gae = delta + gamma * lam * nonterminal * gae
+    advantages[t] = gae
+
+returns = advantages + values[:-1]
+return advantages, returns
+```
+

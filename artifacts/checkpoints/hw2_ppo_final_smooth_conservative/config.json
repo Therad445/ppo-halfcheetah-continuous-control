@@ -1,0 +1,16 @@
+{
+  "name": "smooth_conservative_seed11_final",
+  "seed": 11,
+  "num_envs": 4,
+  "num_runner_steps": 2048,
+  "target_env_steps": 2000000,
+  "gamma": 0.99,
+  "lambda_": 0.95,
+  "num_epochs": 4,
+  "num_minibatches": 32,
+  "lr": 0.0002,
+  "cliprange": 0.15,
+  "value_loss_coef": 0.75,
+  "entropy_coef": 0.0002,
+  "max_grad_norm": 0.5
+}
